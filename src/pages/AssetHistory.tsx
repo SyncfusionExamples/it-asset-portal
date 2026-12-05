@@ -29,7 +29,7 @@ export default function AssetHistory() {
       </button>
       <GridComponent ref={grid} dataSource={data} height={560} rowHeight={32}
         enableVirtualization allowSorting allowFiltering allowExcelExport
-        filterSettings={{ type: 'FilterBar', mode: 'Immediate' }}
+        filterSettings={{ type: 'FilterBar' }}
         enableHover={false}>
         <ColumnsDirective>
           {ASSET_HISTORY_COLUMNS.map((c) => <ColumnDirective key={c.field} {...c} />)}
