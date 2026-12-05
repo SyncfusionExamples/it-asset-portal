@@ -1,2 +1,4 @@
 node_modules
 dist
+playwright-report
+e2e-results
