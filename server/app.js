@@ -9,7 +9,10 @@ export function createServer(assets) {
       res.end(JSON.stringify(body));
     };
     if (url.pathname === '/api/assets') {
-      return send(200, assets);
+      const list = url.searchParams.get('filter') === 'warranty_expiring'
+        ? assets.filter((a) => isWarrantyExpiring(a.warrantyEndDate))
+        : assets;
+      return send(200, list);
     }
     if (url.pathname === '/api/dashboard/kpis') {
       return send(200, {

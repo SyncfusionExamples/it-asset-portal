@@ -14,6 +14,7 @@ export default function App() {
     setSearch(window.location.search);
   };
   const view = new URLSearchParams(search).get('view') === 'assets' ? 'assets' : 'dashboard';
+  const filter = new URLSearchParams(search).get('filter');
   return (
     <div>
       <nav>
@@ -21,7 +22,7 @@ export default function App() {
         <button onClick={() => navigate('/?view=assets')}>Assets</button>
       </nav>
       {view === 'assets'
-        ? <Assets />
+        ? <Assets warrantyExpiring={filter === 'warranty_expiring'} navigate={navigate} />
         : <Dashboard navigate={navigate} />}
     </div>
   );
