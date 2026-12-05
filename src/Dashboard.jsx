@@ -1,23 +1,33 @@
-import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { assets } from './assetsData.js';
+import { isWarrantyExpiringSoon } from './warranty.js';
 
-export default function Dashboard({ navigate }) {
-  const [kpis, setKpis] = useState(null);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    fetch('/api/dashboard/kpis').then((r) => r.json()).then(setKpis).catch(() => setError(true));
-  }, []);
-  if (error) return <p role="alert">Could not load dashboard.</p>;
-  if (!kpis) return <p>Loading…</p>;
+function Tile({ label, value, onSelect }) {
+  const content = (
+    <>
+      <div>{label}</div>
+      <strong>{value}</strong>
+    </>
+  );
+  return onSelect ? (
+    <button type="button" className="tile" onClick={onSelect}>{content}</button>
+  ) : (
+    <div className="tile">{content}</div>
+  );
+}
+
+export default function Dashboard() {
+  const navigate = useNavigate();
+  const expiring = assets.filter((a) => isWarrantyExpiringSoon(a.warrantyEnd)).length;
   return (
-    <section>
+    <main>
       <h1>Dashboard</h1>
-      <div className="tiles">
-        <div className="tile"><h2>Total assets</h2><p>{kpis.totalAssets}</p></div>
-        <div className="tile"><h2>Active assets</h2><p>{kpis.activeAssets}</p></div>
-        <button className="tile" onClick={() => navigate('/?view=assets&filter=warranty_expiring')}>
-          <h2>Warranty expiring</h2><p data-testid="warranty-count">{kpis.warrantyExpiring}</p>
-        </button>
-      </div>
-    </section>
+      <Tile label="Total assets" value={assets.length} />
+      <Tile
+        label="Warranty expiring"
+        value={expiring}
+        onSelect={() => navigate('/assets?filter=warranty-expiring')}
+      />
+    </main>
   );
 }
