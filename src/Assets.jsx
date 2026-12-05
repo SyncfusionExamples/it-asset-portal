@@ -1,27 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { assets } from './assetsData.js';
+import { isWarrantyExpiringSoon } from './warranty.js';
 
-export default function Assets({ warrantyExpiring, navigate }) {
-  const [assets, setAssets] = useState(null);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    setError(false);
-    const q = warrantyExpiring ? '?filter=warranty_expiring' : '';
-    fetch(`/api/assets${q}`).then((r) => r.json()).then(setAssets).catch(() => setError(true));
-  }, [warrantyExpiring]);
-  const toggle = () => navigate(warrantyExpiring ? '/?view=assets' : '/?view=assets&filter=warranty_expiring');
+export default function Assets() {
+  const [params, setParams] = useSearchParams();
+  const active = params.get('filter') === 'warranty-expiring';
+  const rows = active ? assets.filter((a) => isWarrantyExpiringSoon(a.warrantyEnd)) : assets;
+
+  const toggle = () => setParams(active ? {} : { filter: 'warranty-expiring' });
+
   return (
-    <section>
+    <main>
       <h1>Assets</h1>
-      <button aria-pressed={warrantyExpiring} onClick={toggle}>Warranty expiring</button>
-      {error && <p role="alert">Could not load assets.</p>}
+      <label>
+        <input type="checkbox" checked={active} onChange={toggle} /> Warranty expiring
+      </label>
       <table>
-        <thead><tr><th>Name</th><th>Type</th><th>Status</th><th>Warranty end</th></tr></thead>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Warranty end</th></tr>
+        </thead>
         <tbody>
-          {(assets || []).map((a) => (
-            <tr key={a.id}><td>{a.name}</td><td>{a.type}</td><td>{a.status}</td><td>{a.warrantyEndDate || '—'}</td></tr>
+          {rows.map((a) => (
+            <tr key={a.id}><td>{a.name}</td><td>{a.type}</td><td>{a.warrantyEnd ?? ''}</td></tr>
           ))}
         </tbody>
       </table>
-    </section>
+    </main>
   );
 }
