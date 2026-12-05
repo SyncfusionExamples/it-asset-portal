@@ -9,6 +9,6 @@ import '@syncfusion/ej2-popups/styles/material3.css';
 import '@syncfusion/ej2-splitbuttons/styles/material3.css';
 import '@syncfusion/ej2-notifications/styles/material3.css';
 import '@syncfusion/ej2-grids/styles/material3.css';
-import AssetHistory from './pages/AssetHistory';
+import App from './App.jsx';
 
-createRoot(document.getElementById('root')!).render(<AssetHistory />);
+createRoot(document.getElementById('root')!).render(<App />);

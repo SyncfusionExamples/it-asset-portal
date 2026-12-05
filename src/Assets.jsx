@@ -1,13 +1,12 @@
-import { useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
 import { assets } from './assetsData.js';
 import { isWarrantyExpiringSoon } from './warranty.js';
 
 export default function Assets() {
-  const [params, setParams] = useSearchParams();
-  const active = params.get('filter') === 'warranty-expiring';
+  const [active, setActive] = useState(false);
   const rows = active ? assets.filter((a) => isWarrantyExpiringSoon(a.warrantyEnd)) : assets;
 
-  const toggle = () => setParams(active ? {} : { filter: 'warranty-expiring' });
+  const toggle = () => setActive(!active);
 
   return (
     <main>
