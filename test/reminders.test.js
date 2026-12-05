@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { SigningStore } from '../src/signing/store.js';
 import { findDueSigners } from '../src/signing/due.js';
