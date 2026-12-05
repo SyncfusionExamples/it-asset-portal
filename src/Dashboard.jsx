@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function Dashboard() {
+export default function Dashboard({ navigate }) {
   const [kpis, setKpis] = useState(null);
   const [error, setError] = useState(false);
   useEffect(() => {
@@ -14,6 +14,9 @@ export default function Dashboard() {
       <div className="tiles">
         <div className="tile"><h2>Total assets</h2><p>{kpis.totalAssets}</p></div>
         <div className="tile"><h2>Active assets</h2><p>{kpis.activeAssets}</p></div>
+        <button className="tile" onClick={() => navigate('/?view=assets&filter=warranty_expiring')}>
+          <h2>Warranty expiring</h2><p data-testid="warranty-count">{kpis.warrantyExpiring}</p>
+        </button>
       </div>
     </section>
   );

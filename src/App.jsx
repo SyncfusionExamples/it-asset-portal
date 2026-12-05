@@ -22,7 +22,7 @@ export default function App() {
       </nav>
       {view === 'assets'
         ? <Assets />
-        : <Dashboard />}
+        : <Dashboard navigate={navigate} />}
     </div>
   );
 }
