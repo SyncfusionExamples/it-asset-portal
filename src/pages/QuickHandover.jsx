@@ -1,34 +1,27 @@
 import { useState } from 'react';
 import { addHandover } from '../handoverStore.js';
+import { assets } from '../assetsData.js';
+import { emptyForm, validate } from '../handoverForm.js';
 
-// Prototype: helpers copied from Handover.jsx on purpose (not shared).
-const emptyForm = { asset: '', from: '', to: '', date: '', notes: '' };
-
-function validate(form) {
-  const errors = {};
-  if (!form.asset.trim()) errors.asset = 'Asset is required';
-  if (!form.from.trim()) errors.from = 'From is required';
-  if (!form.to.trim()) errors.to = 'To is required';
-  if (!form.date) errors.date = 'Date is required';
-  if (form.from.trim() && form.from.trim() === form.to.trim()) errors.to = 'To must differ from From';
-  return errors;
-}
+const assetNames = assets.map((a) => a.name);
 
 export default function QuickHandover() {
   const [form, setForm] = useState(emptyForm);
+  const [errors, setErrors] = useState({});
   const [recorded, setRecorded] = useState(false);
 
   const update = (field) => (e) => {
     setForm({ ...form, [field]: e.target.value });
+    setErrors({ ...errors, [field]: undefined });
     setRecorded(false);
   };
 
-  // Prototype: no validation gate; a valid submission is still saved like Handover.jsx does.
   const submit = (e) => {
     e.preventDefault();
-    if (Object.keys(validate(form)).length === 0) {
-      addHandover({ ...form, asset: form.asset.trim(), from: form.from.trim(), to: form.to.trim() });
-    }
+    const found = validate(form, assetNames);
+    setErrors(found);
+    if (Object.keys(found).length > 0) return;
+    addHandover({ ...form, asset: form.asset.trim(), from: form.from.trim(), to: form.to.trim() });
     setForm(emptyForm);
     setRecorded(true);
   };
@@ -41,18 +34,22 @@ export default function QuickHandover() {
           <label>
             Asset
             <input value={form.asset} onChange={update('asset')} style={{ display: 'block', width: '100%' }} />
+            {errors.asset && <span role="alert" style={{ color: '#b00020' }}>{errors.asset}</span>}
           </label>
           <label>
             From
             <input value={form.from} onChange={update('from')} style={{ display: 'block', width: '100%' }} />
+            {errors.from && <span role="alert" style={{ color: '#b00020' }}>{errors.from}</span>}
           </label>
           <label>
             To
             <input value={form.to} onChange={update('to')} style={{ display: 'block', width: '100%' }} />
+            {errors.to && <span role="alert" style={{ color: '#b00020' }}>{errors.to}</span>}
           </label>
           <label>
             Date
             <input type="date" value={form.date} onChange={update('date')} style={{ display: 'block', width: '100%' }} />
+            {errors.date && <span role="alert" style={{ color: '#b00020' }}>{errors.date}</span>}
           </label>
           <label>
             Notes

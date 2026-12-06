@@ -1,17 +1,6 @@
 import { useState } from 'react';
 import { addHandover } from '../handoverStore.js';
-
-const emptyForm = { asset: '', from: '', to: '', date: '', notes: '' };
-
-function validate(form) {
-  const errors = {};
-  if (!form.asset.trim()) errors.asset = 'Asset is required';
-  if (!form.from.trim()) errors.from = 'From is required';
-  if (!form.to.trim()) errors.to = 'To is required';
-  if (!form.date) errors.date = 'Date is required';
-  if (form.from.trim() && form.from.trim() === form.to.trim()) errors.to = 'To must differ from From';
-  return errors;
-}
+import { emptyForm, validate } from '../handoverForm.js';
 
 export default function Handover() {
   const [form, setForm] = useState(emptyForm);
