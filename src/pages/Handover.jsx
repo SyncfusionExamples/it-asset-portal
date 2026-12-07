@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { addHandover } from '../handoverStore.js';
+import { addHandover } from '../handoverStore';
 import { emptyForm, validate } from '../handoverForm.js';
 
 export default function Handover() {

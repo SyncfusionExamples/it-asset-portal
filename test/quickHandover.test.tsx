@@ -5,7 +5,7 @@ import QuickHandover from '../src/pages/QuickHandover.jsx';
 import Handover from '../src/pages/Handover.jsx';
 import handoverSrc from '../src/pages/Handover.jsx?raw';
 import quickSrc from '../src/pages/QuickHandover.jsx?raw';
-import { handovers } from '../src/handoverStore.js';
+import { handovers } from '../src/handoverStore';
 
 beforeEach(() => {
   handovers.length = 0;
