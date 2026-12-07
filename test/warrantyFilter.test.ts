@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isWarrantyExpiringSoon } from '../src/warranty.js';
+import { isWarrantyExpiringSoon } from '../src/warranty';
 
 const ref = new Date(2024, 5, 15, 12, 0, 0);
 

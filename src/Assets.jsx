@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { assets } from './assetsData.js';
-import { isWarrantyExpiringSoon } from './warranty.js';
+import { isWarrantyExpiringSoon } from './warranty';
 
 export default function Assets() {
   const [active, setActive] = useState(false);

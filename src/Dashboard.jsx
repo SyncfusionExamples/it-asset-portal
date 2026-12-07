@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { assets } from './assetsData.js';
-import { isWarrantyExpiringSoon } from './warranty.js';
+import { isWarrantyExpiringSoon } from './warranty';
 
 function Tile({ label, value, onSelect }) {
   const content = (
