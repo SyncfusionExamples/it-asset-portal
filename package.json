@@ -23,7 +23,6 @@
   "homepage": "https://github.com/syncfusionexamples/it-asset-portal#readme",
   "dependencies": {
     "@syncfusion/ej2-react-grids": "^34.2.9",
-    "prop-types": "^15.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

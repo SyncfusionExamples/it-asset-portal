@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import PropTypes from 'prop-types';
 
 export type EventType = 'purchased' | 'assigned' | 'repaired' | 'returned';
 
@@ -64,14 +63,3 @@ export default function AssetTimeline({ assetId, events: eventsProp }: Props) {
     </ol>
   );
 }
-
-AssetTimeline.propTypes = {
-  assetId: PropTypes.number.isRequired,
-  events: PropTypes.arrayOf(
-    PropTypes.shape({
-      type: PropTypes.oneOf(['purchased', 'assigned', 'repaired', 'returned']).isRequired,
-      date: PropTypes.string.isRequired,
-      note: PropTypes.string,
-    })
-  ),
-};
