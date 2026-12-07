@@ -1,9 +1,22 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 
-const LABELS = { purchased: 'Purchased', assigned: 'Assigned', repaired: 'Repaired', returned: 'Returned' };
+export type EventType = 'purchased' | 'assigned' | 'repaired' | 'returned';
 
-const SAMPLE_EVENTS = {
+export interface TimelineEvent {
+  type: EventType;
+  date: string;
+  note?: string;
+}
+
+interface Props {
+  assetId: number;
+  events?: TimelineEvent[];
+}
+
+const LABELS: Record<EventType, string> = { purchased: 'Purchased', assigned: 'Assigned', repaired: 'Repaired', returned: 'Returned' };
+
+const SAMPLE_EVENTS: Record<number, TimelineEvent[]> = {
   1: [
     { type: 'purchased', date: '2023-02-14', note: 'Ordered from Dell, PO-4471' },
     { type: 'assigned', date: '2023-02-20', note: 'Assigned to Priya Nair (Finance)' },
@@ -22,14 +35,14 @@ const SAMPLE_EVENTS = {
   ],
 };
 
-export default function AssetTimeline({ assetId, events: eventsProp }: any) {
-  const [events, setEvents] = useState<any[]>([]);
+export default function AssetTimeline({ assetId, events: eventsProp }: Props) {
+  const [events, setEvents] = useState<TimelineEvent[]>([]);
 
   // Reload only when assetId changes (an events change alone does not reload, as before).
   useEffect(() => {
-    setEvents((eventsProp || SAMPLE_EVENTS[assetId as keyof typeof SAMPLE_EVENTS] || [])
+    setEvents((eventsProp || SAMPLE_EVENTS[assetId] || [])
       .slice()
-      .sort((a: any, b: any) => a.date.localeCompare(b.date)));
+      .sort((a, b) => a.date.localeCompare(b.date)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [assetId]);
 
