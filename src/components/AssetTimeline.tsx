@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 
 const LABELS = { purchased: 'Purchased', assigned: 'Assigned', repaired: 'Repaired', returned: 'Returned' };
@@ -22,49 +22,34 @@ const SAMPLE_EVENTS = {
   ],
 };
 
-export default class AssetTimeline extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { events: [] };
-  }
+export default function AssetTimeline({ assetId, events: eventsProp }: any) {
+  const [events, setEvents] = useState<any[]>([]);
 
-  componentDidMount() {
-    this.loadEvents();
-  }
-
-  componentDidUpdate(prevProps) {
-    if (prevProps.assetId !== this.props.assetId) {
-      this.loadEvents();
-    }
-  }
-
-  loadEvents() {
-    const events = (this.props.events || SAMPLE_EVENTS[this.props.assetId] || [])
+  // Reload only when assetId changes (an events change alone does not reload, as before).
+  useEffect(() => {
+    setEvents((eventsProp || SAMPLE_EVENTS[assetId as keyof typeof SAMPLE_EVENTS] || [])
       .slice()
-      .sort((a, b) => a.date.localeCompare(b.date));
-    this.setState({ events });
-  }
+      .sort((a: any, b: any) => a.date.localeCompare(b.date)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assetId]);
 
-  render() {
-    const { events } = this.state;
-    if (events.length === 0) {
-      return <p>No history recorded for this asset.</p>;
-    }
-    return (
-      <ol aria-label="Asset history" style={{ listStyle: 'none', margin: 0, padding: '0 0 0 12px', borderLeft: '2px solid #bbb' }}>
-        {events.map((e) => (
-          <li key={e.type + e.date} style={{ position: 'relative', padding: '0 0 16px 16px' }}>
-            <span
-              aria-hidden="true"
-              style={{ position: 'absolute', left: -20, top: 4, width: 12, height: 12, borderRadius: '50%', background: '#2b6cb0' }}
-            />
-            <strong>{LABELS[e.type]}</strong> <time dateTime={e.date}>{e.date}</time>
-            {e.note && <div>{e.note}</div>}
-          </li>
-        ))}
-      </ol>
-    );
+  if (events.length === 0) {
+    return <p>No history recorded for this asset.</p>;
   }
+  return (
+    <ol aria-label="Asset history" style={{ listStyle: 'none', margin: 0, padding: '0 0 0 12px', borderLeft: '2px solid #bbb' }}>
+      {events.map((e) => (
+        <li key={e.type + e.date} style={{ position: 'relative', padding: '0 0 16px 16px' }}>
+          <span
+            aria-hidden="true"
+            style={{ position: 'absolute', left: -20, top: 4, width: 12, height: 12, borderRadius: '50%', background: '#2b6cb0' }}
+          />
+          <strong>{LABELS[e.type]}</strong> <time dateTime={e.date}>{e.date}</time>
+          {e.note && <div>{e.note}</div>}
+        </li>
+      ))}
+    </ol>
+  );
 }
 
 AssetTimeline.propTypes = {

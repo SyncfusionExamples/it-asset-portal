@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { assets } from './assetsData.js';
-import AssetTimeline from './components/AssetTimeline.jsx';
+import AssetTimeline from './components/AssetTimeline';
 import { isWarrantyExpiringSoon } from './warranty.js';
 
 export default function Assets() {
