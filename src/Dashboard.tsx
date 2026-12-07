@@ -2,7 +2,13 @@ import { useNavigate } from 'react-router-dom';
 import { assets } from './assetsData.js';
 import { isWarrantyExpiringSoon } from './warranty.js';
 
-function Tile({ label, value, onSelect }) {
+interface TileProps {
+  label: string;
+  value: number;
+  onSelect?: () => void;
+}
+
+function Tile({ label, value, onSelect }: TileProps) {
   const content = (
     <>
       <div>{label}</div>
